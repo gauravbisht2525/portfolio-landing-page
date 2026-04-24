@@ -1,65 +1,114 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="relative min-h-screen bg-ink text-bone">
+
+      {/* Gallery frame — decorative inset border */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-4 z-50 border border-hairline"
+      />
+
+      <div className="flex min-h-screen flex-col px-8 py-6 sm:px-10 sm:py-7">
+
+        {/* ── Top chrome ── */}
+        <header
+          aria-hidden="true"
+          className="flex items-center justify-between animate-fade-in"
+          style={{ animationDelay: "1200ms" }}
+        >
+          <span className="font-mono text-[10px] tracking-widest text-muted">
+            GD ——
+          </span>
+          <span className="font-mono text-[10px] tracking-widest text-muted">
+            Available — Summer 2026
+          </span>
+        </header>
+
+        {/* ── Main canvas: hero anchored to bottom-left ── */}
+        <div className="flex flex-1 flex-col justify-end pb-8">
+
+          {/* ── Hero composition ── */}
+          <section aria-label="Hero">
+
+            {/* Eyebrow */}
+            <p
+              className="mb-6 font-mono text-[10px] uppercase tracking-[0.25em] text-muted animate-fade-in"
+              style={{ animationDelay: "100ms" }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Portfolio — 2026
+            </p>
+
+            {/* Display name — two-line composition */}
+            <h1 className="mb-8 font-serif font-normal leading-[1.0] tracking-[-0.03em]">
+              {/* Line 1: "Gaurav" */}
+              <span className="block overflow-hidden">
+                <span
+                  className="block animate-reveal-up"
+                  style={{
+                    fontSize: "clamp(4rem, 10vw, 11rem)",
+                    animationDelay: "250ms",
+                  }}
+                >
+                  Gaurav
+                </span>
+              </span>
+              {/* Line 2: "Designs" — italic, slightly indented */}
+              <span className="block overflow-hidden pl-3 sm:pl-6">
+                <span
+                  className="block italic animate-reveal-up"
+                  style={{
+                    fontSize: "clamp(4rem, 10vw, 11rem)",
+                    animationDelay: "450ms",
+                  }}
+                >
+                  Designs
+                </span>
+              </span>
+            </h1>
+
+            {/* Tagline */}
+            <p
+              className="mb-10 max-w-sm font-serif text-base leading-relaxed text-muted text-balance animate-fade-in"
+              style={{ animationDelay: "750ms" }}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Crafting websites that convert — through the rigour of design
+              and the weight of considered type.
+            </p>
+
+            {/* CTA — text link with draw-in underline */}
+            <a
+              href="#contact"
+              className="group relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-bone focus-visible:text-bone focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink animate-fade-in"
+              style={{ animationDelay: "950ms" }}
+            >
+              <span className="relative">
+                Get in touch
+                {/* Underline draws in from left on hover */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-[width] duration-500 ease-out group-hover:w-full group-focus-visible:w-full"
+                />
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+          </section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {/* ── Bottom chrome ── */}
+        <footer
+          className="flex items-center justify-between animate-fade-in"
+          style={{ animationDelay: "1400ms" }}
+        >
+          <span className="font-mono text-[10px] tracking-widest text-muted">
+            Based in Mumbai, IST
+          </span>
+          <span className="font-mono text-[10px] tracking-widest text-muted">
+            01 / Hero
+          </span>
+        </footer>
+
+      </div>
+    </main>
   );
 }
